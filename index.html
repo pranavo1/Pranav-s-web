@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pranav Dhatrak — Cybersecurity Engineer, CTF Champion, Researcher. B.Tech CSE specializing in Cybersecurity.">
+  <meta name="author" content="Pranav Dhatrak">
+  <meta property="og:title" content="Pranav Dhatrak — Cybersecurity">
+  <meta property="og:description" content="CTF Champion. Researcher. Builder. Cybersecurity winner.">
+  <title>Pranav Dhatrak — Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-active">
+
+<!-- Cinematic Background Video (Hacker/Network War Loop - Site-Wide Backdrop) -->
+<video class="intro-bg-video" autoplay loop muted playsinline aria-hidden="true">
+  <source src="https://assets.mixkit.co/videos/preview/mixkit-glowing-connections-in-a-digital-network-42232-large.mp4" type="video/mp4">
+  <source src="assets/cyberwar-loop.mp4" type="video/mp4">
+</video>
+
+<!-- ========================================================
+     CURSOR TRAIL CANVAS
+======================================================== -->
+<canvas id="trailCanvas" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ========================================================
+     SCROLL PROGRESS
+======================================================== -->
+<div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+<!-- ========================================================
+     WEB TRANSITION OVERLAY — "Enter My Web"
+======================================================== -->
+<div id="webTransition" aria-hidden="true">
+  <canvas id="wtCanvas"></canvas>
+  <div class="wt-flash" id="wtFlash"></div>
+</div>
+
+<!-- ========================================================
+     LIGHTBOX
+======================================================== -->
+<div id="lightbox" role="dialog" aria-modal="true" onclick="closeLightbox()">
+  <button id="lbClose" onclick="closeLightbox();event.stopPropagation()" aria-label="Close">✕</button>
+  <div class="lb-wrap" onclick="event.stopPropagation()">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-meta">
+      <span class="lb-t" id="lbT"></span>
+      <span class="lb-c" id="lbC"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     STAGE 1 — CINEMATIC INTRO SCREEN (100vw, 100vh)
+======================================================== -->
+<div id="introScreen">
+  <!-- Full-Screen Hero Background Image -->
+  <div class="intro-bg-wrap" id="introBgWrap">
+    <img class="intro-bg-img" src="assets/profile.jpg" alt="Pranav Dhatrak Background">
+  </div>
+
+
+  <!-- background particles canvas -->
+  <canvas id="introParticles" aria-hidden="true"></canvas>
+
+  <!-- Parallax web layers (SVG webs injected procedurally by JS) -->
+  <div class="web-layer wl-bg" id="wlBg" aria-hidden="true"></div>
+  <div class="web-layer wl-mid" id="wlMid" aria-hidden="true"></div>
+  <div class="web-layer wl-fg" id="wlFg" aria-hidden="true"></div>
+
+  <!-- Large transparent portrait character reveal (no bounding box) -->
+  <div class="intro-portrait-wrap" id="introPortraitWrap">
+    <img id="introPortrait" src="assets/profile-transparent.png" alt="Pranav Dhatrak" loading="eager">
+    <div class="intro-rim-light"></div>
+  </div>
+
+  <!-- Gradient overlay system -->
+  <div class="intro-grad" aria-hidden="true"></div>
+
+
+
+  <!-- Stage 1 Intro content -->
+  <div class="intro-content">
+    <!-- Red/White Winner Status Indicator Badge -->
+    <div class="intro-status-badge" id="introBadge">
+      <span class="status-dot"></span>
+      <span class="status-lbl">WINNER:</span>
+      <span class="status-txt">OPERATION CYBERSTRIKE &nbsp;·&nbsp; ZERO DAY 2026 (24HR HACKATHON)</span>
+    </div>
+    <h1 class="intro-name"><span class="name-white">PRANAV</span><br><span class="name-red">DHATRAK</span></h1>
+    <p class="intro-tagline">"THE WEB IS ONLY THE BEGINNING."</p>
+    <p class="intro-edu">B.Tech Computer Science Engineering &nbsp;·&nbsp; Specialization: Cybersecurity</p>
+    <p class="intro-quote">"EVERY CHALLENGE IS A NEW MISSION."</p>
+    <div class="btn-wrap">
+      <button class="intro-btn" id="enterWebBtn" aria-label="Enter my web">
+        <span>ENTER MY WEB</span>
+      </button>
+      <!-- Button hover strands SVG -->
+      <div class="btn-web-strands" aria-hidden="true">
+        <svg viewBox="0 0 200 100" fill="none">
+          <path class="bs-left" d="M -40,50 L 0,50" />
+          <path class="bs-right" d="M 240,50 L 200,50" />
+          <path class="bs-top" d="M 100,-25 L 100,0" />
+          <path class="bs-bottom" d="M 100,125 L 100,100" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     STAGE 2 — HANGING PROFILE ID CARD
+======================================================== -->
+<div id="hangingScene">
+  <!-- Swaying web strand -->
+  <svg class="hanging-thread-svg" id="hangingThreadSvg" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+    <path id="hangingStrandPath" d="M 0 0 Q 0 0 0 0" stroke="#ffffff" stroke-width="2.2" style="filter: drop-shadow(0 0 3px rgba(255,255,255,0.7));" />
+    <circle id="hangingStrandKnot" cx="0" cy="0" r="4" fill="#ffffff" style="filter: drop-shadow(0 0 3px rgba(255,255,255,0.7));" />
+  </svg>
+
+  <div class="id-card-wrap" id="idCardWrap">
+    <!-- Interactive 3D glass ID card -->
+    <div class="id-card" id="idCard">
+      <div class="id-card-glow" aria-hidden="true"></div>
+      <div class="id-card-scanner" aria-hidden="true"></div>
+      <div class="id-card-slot" aria-hidden="true"></div>
+
+      <!-- Transparent portrait cropped inside card frame -->
+      <div class="id-photo">
+        <img src="assets/profile-transparent.png" alt="Pranav Dhatrak" loading="eager">
+      </div>
+
+      <!-- User details -->
+      <div class="id-info">
+        <div class="id-badge">STATUS: WINNER</div>
+        <h2 class="id-name"><span class="name-white">PRANAV</span> <span class="name-red">DHATRAK</span></h2>
+        <p class="id-title">CYBERSECURITY ENGINEER</p>
+        <p class="id-org">Sanjivani University · B.Tech CSE</p>
+        <div class="id-divider"></div>
+        <div class="id-specs">
+          <div class="id-spec"><small>ID CODE</small><b>PD-CYBER</b></div>
+          <div class="id-spec"><small>SECTOR</small><b>SYS-DEFENSE</b></div>
+          <div class="id-spec"><small>RANK</small><b>CTF CHAMPION</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     STAGE 3 — MAIN PORTFOLIO WRAPPER (Initially Hidden)
+======================================================== -->
+<div id="mainPortfolio">
+  <!-- Background Parallax Webs for Stage 3 (Initially Hidden, Fades In) -->
+  <div class="portfolio-web-layer pw-bg" id="pwBg" aria-hidden="true"></div>
+  <div class="portfolio-web-layer pw-mid" id="pwMid" aria-hidden="true"></div>
+  <div class="portfolio-web-layer pw-fg" id="pwFg" aria-hidden="true"></div>
+
+  <!-- Content Wrapper to enforce z-index layering above webs -->
+  <div class="portfolio-content-wrap">
+
+  <!-- ========================================================
+       NAVBAR
+  ======================================================== -->
+  <nav id="navbar" class="transparent" role="navigation">
+    <div class="nav-in">
+      <a href="#about" class="nav-logo" aria-label="Home">
+        <span class="pd">P</span>D<span class="slash">/</span>
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="#about" class="active" role="menuitem">ABOUT</a>
+        <a href="#experience" role="menuitem">EXPERIENCE</a>
+        <a href="#achievements" role="menuitem">ACHIEVEMENTS</a>
+        <a href="#skills" role="menuitem">SKILLS</a>
+        <a href="#contact" role="menuitem">CONTACT</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <a href="mailto:pranavdhatrak09@gmail.com" class="nav-hire-btn"><span>HIRE ME</span></a>
+        <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about">ABOUT</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#achievements">ACHIEVEMENTS</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+
+  <main>
+
+    <!-- ========================================================
+         02 ABOUT
+    ======================================================== -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="about-grid">
+          <!-- Left: text -->
+          <div>
+            <div class="eyebrow rv">02 / ABOUT</div>
+            <h2 class="sec-title rv d1">THE PERSON<br>BEHIND THE <span class="r">WEB</span></h2>
+            <div class="about-tagline rv d2">
+              <em>"Curious enough to break it.</em><br>Skilled enough to build it better."
+            </div>
+            <p class="about-bio rv d3">
+              Pranav Dhatrak is a Computer Science Engineering student specializing in Cybersecurity at Sanjivani University. With experience across cybersecurity competitions, research internships, full-stack development and technology communities — he combines a hacker's precision with a builder's ambition. He competes. He wins. He builds.
+            </p>
+            <div class="about-deets rv d3">
+              <div class="abt-d"><label>Name</label><span><span class="name-white">Pranav</span> <span class="name-red">Dhatrak</span></span></div>
+              <div class="abt-d"><label>Degree</label><span>B.Tech CSE</span></div>
+              <div class="abt-d"><label>Specialization</label><span>Cybersecurity</span></div>
+              <div class="abt-d"><label>University</label><span>Sanjivani University</span></div>
+            </div>
+            <div class="rv d4">
+              <div class="focus-h">FOCUS AREAS</div>
+              <div class="focus-tags">
+                <span class="ftag">Cybersecurity</span>
+                <span class="ftag">Ethical Hacking</span>
+                <span class="ftag">CTF</span>
+                <span class="ftag">Web Security</span>
+                <span class="ftag">Full-Stack Dev</span>
+                <span class="ftag">Research</span>
+                <span class="ftag">Problem Solving</span>
+                <span class="ftag">Leadership</span>
+              </div>
+            </div>
+          </div>
+          <!-- Right: photo (using transparent background portrait) -->
+          <div class="about-photo-wrap rvr d2">
+            <div class="abt-glow" aria-hidden="true"></div>
+            <div class="about-photo-frame">
+              <img class="abt-photo" src="assets/profile-transparent.png" alt="Pranav Dhatrak">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divl"></div>
+
+    <!-- ========================================================
+         03 EXPERIENCE — WEB NETWORK TIMELINE
+    ======================================================== -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <div style="margin-bottom:64px">
+          <div class="eyebrow rv">03 / EXPERIENCE</div>
+          <h2 class="sec-title rv d1">MISSIONS<br>COMPLETED</h2>
+          <p class="sec-desc rv d2">"EVERY CHALLENGE IS A NEW MISSION." — Roles across research, software, and global technology communities.</p>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="tl-i rv">
+            <div class="tl-dot"></div>
+            <div class="tl-meta">RESEARCH INTERNSHIP</div>
+            <h3 class="tl-title">Research Intern</h3>
+            <div class="tl-org">RV University · Bengaluru</div>
+            <p class="tl-desc">Research internship at RV University, Bengaluru — developing practical research exposure, technical problem-solving skills, and insights into academic research methodologies within computer science and technology domains.</p>
+            <div class="tl-tags">
+              <span class="t-tag">Research</span>
+              <span class="t-tag">Academia</span>
+              <span class="t-tag">Bengaluru</span>
+              <span class="t-tag">Computer Science</span>
+            </div>
+          </div>
+          <div class="tl-i rv d1">
+            <div class="tl-dot"></div>
+            <div class="tl-meta">FULL-STACK DEVELOPMENT</div>
+            <h3 class="tl-title">Full-Stack Developer</h3>
+            <div class="tl-org">Spark Innovate</div>
+            <p class="tl-desc">Full-stack development role through Spark Innovate, building end-to-end software applications across front-end and back-end technologies, gaining practical product development skills under real-world constraints.</p>
+            <div class="tl-tags">
+              <span class="t-tag">Full-Stack</span>
+              <span class="t-tag">HTML/CSS/JS</span>
+              <span class="t-tag">Python</span>
+              <span class="t-tag">Product Dev</span>
+            </div>
+          </div>
+          <div class="tl-i rv d2">
+            <div class="tl-dot"></div>
+            <div class="tl-meta">AMBASSADOR / INTERNSHIP</div>
+            <h3 class="tl-title">Ambassador & Intern</h3>
+            <div class="tl-org">IIT Bombay Techfest</div>
+            <p class="tl-desc">Ambassador and internship role with IIT Bombay Techfest — one of India's largest technical festivals. Expanded professional reach, community awareness, and technology outreach capabilities across student communities.</p>
+            <div class="tl-tags">
+              <span class="t-tag">Ambassador</span>
+              <span class="t-tag">IIT Bombay</span>
+              <span class="t-tag">TechFest</span>
+              <span class="t-tag">Community</span>
+            </div>
+          </div>
+          <div class="tl-i rv d3">
+            <div class="tl-dot"></div>
+            <div class="tl-meta">AMBASSADOR PROGRAM</div>
+            <h3 class="tl-title">Google Ambassador</h3>
+            <div class="tl-org">Google · DevFest 2025 Nashik</div>
+            <p class="tl-desc">Ambassador role through Google's developer community program, including DevFest 2025 Nashik. Engaged with Google Developer Groups, representing technology initiatives and developer community outreach programs.</p>
+            <div class="tl-tags">
+              <span class="t-tag">Google</span>
+              <span class="t-tag">DevFest 2025</span>
+              <span class="t-tag">Ambassador</span>
+              <span class="t-tag">GDG Nashik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divl"></div>
+
+    <!-- ========================================================
+         04 ACHIEVEMENTS — HALL OF VICTORIES
+             (NO CERTIFICATE IMAGES — TYPOGRAPHIC STATS & LIST)
+    ======================================================== -->
+    <section id="achievements" class="section">
+      <div class="wrap">
+        <div class="eyebrow rv">04 / ACHIEVEMENTS</div>
+        <h2 class="sec-title rv d1">HALL OF<br><span class="r">VICTORIES</span></h2>
+        <div class="hov-quote rv d2">I DON'T JUST PARTICIPATE. I COMPETE TO WIN.</div>
+
+        <!-- Typography stats reveal first -->
+        <div class="ach-stats-g rv d2" style="display: flex; gap: 48px; margin-bottom: 48px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 140px;">
+            <div style="font-family: var(--fd); font-size: 72px; line-height: 1; color: var(--red);">03</div>
+            <div style="font-family: var(--fm); font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 6px;">MAJOR WINS</div>
+          </div>
+          <div style="flex: 1; min-width: 140px;">
+            <div style="font-family: var(--fd); font-size: 72px; line-height: 1; color: var(--red);">01</div>
+            <div style="font-family: var(--fm); font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 6px;">FINALIST RUN</div>
+          </div>
+          <div style="flex: 2; min-width: 260px; display: flex; align-items: center;">
+            <p style="font-size: 14px; color: var(--muted); line-height: 1.6; font-style: italic;">
+              "Competed across national and international levels against hundreds of teams, solving complex penetration testing, network defense, and cryptography challenges."
+            </p>
+          </div>
+        </div>
+
+        <div class="win-list">
+
+          <!-- 01 — Operation Cyberstrike -->
+          <div class="win-row rv d1">
+            <div class="win-num" aria-hidden="true">01</div>
+            <div class="win-body">
+              <span class="win-badge wb-gold">🏆 WINNER</span>
+              <div class="win-title">OPERATION CYBERSTRIKE</div>
+              <div class="win-sub">CareerTiQ × Sanjivani University &nbsp;·&nbsp; Competitive Cybersecurity Challenge</div>
+            </div>
+            <div class="win-date">03 APR 2026</div>
+            <!-- Web grows on hover -->
+            <svg class="win-web" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+              <g stroke="rgba(255,255,255,0.7)" stroke-width="0.7">
+                <line x1="110" y1="110" x2="110" y2="0"/>
+                <line x1="110" y1="110" x2="204" y2="55"/>
+                <line x1="110" y1="110" x2="204" y2="165"/>
+                <line x1="110" y1="110" x2="110" y2="220"/>
+                <line x1="110" y1="110" x2="16" y2="165"/>
+                <line x1="110" y1="110" x2="16" y2="55"/>
+                <line x1="110" y1="110" x2="172" y2="20"/>
+                <line x1="110" y1="110" x2="220" y2="110"/>
+                <line x1="110" y1="110" x2="172" y2="200"/>
+                <line x1="110" y1="110" x2="48" y2="200"/>
+                <line x1="110" y1="110" x2="0" y2="110"/>
+                <line x1="110" y1="110" x2="48" y2="20"/>
+              </g>
+              <g stroke="rgba(255,255,255,0.4)" fill="none" stroke-width="0.6">
+                <circle cx="110" cy="110" r="30"/>
+                <circle cx="110" cy="110" r="60"/>
+                <circle cx="110" cy="110" r="90"/>
+                <circle cx="110" cy="110" r="110"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 02 — Zero Day 2026 -->
+          <div class="win-row rv d2">
+            <div class="win-num" aria-hidden="true">02</div>
+            <div class="win-body">
+              <span class="win-badge wb-gold">⚔️ WINNER</span>
+              <div class="win-title">ZERO DAY 2026</div>
+              <div class="win-sub">24-Hour Hackathon &nbsp;·&nbsp; Sanjivani University</div>
+            </div>
+            <div class="win-date">2026</div>
+            <svg class="win-web" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+              <g stroke="rgba(255,255,255,0.7)" stroke-width="0.7">
+                <line x1="110" y1="110" x2="110" y2="0"/>
+                <line x1="110" y1="110" x2="204" y2="55"/>
+                <line x1="110" y1="110" x2="204" y2="165"/>
+                <line x1="110" y1="110" x2="110" y2="220"/>
+                <line x1="110" y1="110" x2="16" y2="165"/>
+                <line x1="110" y1="110" x2="16" y2="55"/>
+                <line x1="110" y1="110" x2="172" y2="20"/>
+                <line x1="110" y1="110" x2="220" y2="110"/>
+                <line x1="110" y1="110" x2="172" y2="200"/>
+                <line x1="110" y1="110" x2="48" y2="200"/>
+                <line x1="110" y1="110" x2="0" y2="110"/>
+                <line x1="110" y1="110" x2="48" y2="20"/>
+              </g>
+              <g stroke="rgba(255,255,255,0.4)" fill="none" stroke-width="0.6">
+                <circle cx="110" cy="110" r="30"/>
+                <circle cx="110" cy="110" r="60"/>
+                <circle cx="110" cy="110" r="90"/>
+                <circle cx="110" cy="110" r="110"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 03 — TryHackMe -->
+          <div class="win-row rv d3">
+            <div class="win-num" aria-hidden="true">03</div>
+            <div class="win-body">
+              <span class="win-badge wb-red">🛡️ WINNER</span>
+              <div class="win-title">TRYHACKME</div>
+              <div class="win-sub">Cybersecurity Platform Competition &nbsp;·&nbsp; Practical Security Skills</div>
+            </div>
+            <div class="win-date">2026</div>
+            <svg class="win-web" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+              <g stroke="rgba(255,255,255,0.7)" stroke-width="0.7">
+                <line x1="110" y1="110" x2="110" y2="0"/>
+                <line x1="110" y1="110" x2="204" y2="55"/>
+                <line x1="110" y1="110" x2="204" y2="165"/>
+                <line x1="110" y1="110" x2="110" y2="220"/>
+                <line x1="110" y1="110" x2="16" y2="165"/>
+                <line x1="110" y1="110" x2="16" y2="55"/>
+                <line x1="110" y1="110" x2="172" y2="20"/>
+                <line x1="110" y1="110" x2="220" y2="110"/>
+                <line x1="110" y1="110" x2="172" y2="200"/>
+                <line x1="110" y1="110" x2="48" y2="200"/>
+                <line x1="110" y1="110" x2="0" y2="110"/>
+                <line x1="110" y1="110" x2="48" y2="20"/>
+              </g>
+              <g stroke="rgba(255,255,255,0.4)" fill="none" stroke-width="0.6">
+                <circle cx="110" cy="110" r="30"/>
+                <circle cx="110" cy="110" r="60"/>
+                <circle cx="110" cy="110" r="90"/>
+                <circle cx="110" cy="110" r="110"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 04 — Satathon -->
+          <div class="win-row rv d4">
+            <div class="win-num" aria-hidden="true">04</div>
+            <div class="win-body">
+              <span class="win-badge wb-blue">🚀 FINALIST</span>
+              <div class="win-title">SATATHON</div>
+              <div class="win-sub">Hackathon Competition &nbsp;·&nbsp; Finalist</div>
+            </div>
+            <div class="win-date">2025–26</div>
+            <svg class="win-web" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+              <g stroke="rgba(255,255,255,0.7)" stroke-width="0.7">
+                <line x1="110" y1="110" x2="110" y2="0"/>
+                <line x1="110" y1="110" x2="204" y2="55"/>
+                <line x1="110" y1="110" x2="204" y2="165"/>
+                <line x1="110" y1="110" x2="110" y2="220"/>
+                <line x1="110" y1="110" x2="16" y2="165"/>
+                <line x1="110" y1="110" x2="16" y2="55"/>
+              </g>
+              <g stroke="rgba(255,255,255,0.3)" fill="none" stroke-width="0.5">
+                <circle cx="110" cy="110" r="40"/>
+                <circle cx="110" cy="110" r="80"/>
+                <circle cx="110" cy="110" r="110"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 05 — Google Ambassador -->
+          <div class="win-row rv d5">
+            <div class="win-num" aria-hidden="true">05</div>
+            <div class="win-body">
+              <span class="win-badge wb-blue">🌐 AMBASSADOR</span>
+              <div class="win-title">GOOGLE &amp; IIT BOMBAY</div>
+              <div class="win-sub">Google Ambassador · IIT Bombay Techfest Ambassador / Internship</div>
+            </div>
+            <div class="win-date">2025–26</div>
+            <svg class="win-web" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+              <g stroke="rgba(255,255,255,0.7)" stroke-width="0.7">
+                <line x1="110" y1="110" x2="110" y2="0"/>
+                <line x1="110" y1="110" x2="204" y2="55"/>
+                <line x1="110" y1="110" x2="204" y2="165"/>
+                <line x1="110" y1="110" x2="110" y2="220"/>
+                <line x1="110" y1="110" x2="16" y2="165"/>
+                <line x1="110" y1="110" x2="16" y2="55"/>
+              </g>
+              <g stroke="rgba(255,255,255,0.3)" fill="none" stroke-width="0.5">
+                <circle cx="110" cy="110" r="40"/>
+                <circle cx="110" cy="110" r="80"/>
+                <circle cx="110" cy="110" r="110"/>
+              </g>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="divl"></div>
+
+    <!-- ========================================================
+         05 SKILLS
+    ======================================================== -->
+    <section id="skills" class="section">
+      <div class="wrap">
+        <div style="margin-bottom:56px">
+          <div class="eyebrow rv">05 / SKILLS</div>
+          <h2 class="sec-title rv d1">TECHNICAL<br><span class="r">TOOLKIT</span></h2>
+          <p class="sec-desc rv d2">"FIND THE VULNERABILITY. UNDERSTAND THE THREAT. BUILD THE DEFENSE."</p>
+        </div>
+        <div class="skills-g" id="skillsGrid">
+          <div class="sk-cat rv d1">
+            <div class="sl" aria-hidden="true"></div>
+            <div class="sk-h"><span class="sk-ico">🔐</span><span class="sk-name">Cybersecurity</span></div>
+            <div class="sk-rows">
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">CTF &amp; Security Challenges</span><span class="sk-pct">80%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="80"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">TryHackMe / Labs</span><span class="sk-pct">78%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="78"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">Web Security / OWASP</span><span class="sk-pct">72%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="72"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">Security Fundamentals</span><span class="sk-pct">76%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="76"></div></div>
+              </div>
+            </div>
+            <div class="sk-chips"><span class="sc">Ethical Hacking</span><span class="sc">OSINT</span><span class="sc">Web Security</span><span class="sc">CTF</span><span class="sc">Linux</span></div>
+          </div>
+          <div class="sk-cat rv d2">
+            <div class="sl" aria-hidden="true"></div>
+            <div class="sk-h"><span class="sk-ico">💻</span><span class="sk-name">Development</span></div>
+            <div class="sk-rows">
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">HTML / CSS</span><span class="sk-pct">85%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="85"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">JavaScript</span><span class="sk-pct">72%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="72"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">Python</span><span class="sk-pct">74%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="74"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">Full-Stack Development</span><span class="sk-pct">68%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="68"></div></div>
+              </div>
+            </div>
+            <div class="sk-chips"><span class="sc">HTML5</span><span class="sc">CSS3</span><span class="sc">JavaScript</span><span class="sc">Python</span><span class="sc">Git</span></div>
+          </div>
+          <div class="sk-cat rv d3">
+            <div class="sl" aria-hidden="true"></div>
+            <div class="sk-h"><span class="sk-ico">⚙️</span><span class="sk-name">Tools</span></div>
+            <div class="sk-rows">
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">GitHub / Git</span><span class="sk-pct">80%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="80"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">TryHackMe</span><span class="sk-pct">78%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="78"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">Linux / CLI</span><span class="sk-pct">70%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="70"></div></div>
+              </div>
+              <div class="sk-r">
+                <div class="sk-rt"><span class="sk-lbl">Research &amp; Documentation</span><span class="sk-pct">75%</span></div>
+                <div class="sk-track"><div class="sk-fill" data-w="75"></div></div>
+              </div>
+            </div>
+            <div class="sk-chips"><span class="sc">TryHackMe</span><span class="sc">GitHub</span><span class="sc">Kali Linux</span><span class="sc">VS Code</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divl"></div>
+
+    <!-- ========================================================
+
+    <!-- ========================================================
+         08 CONTACT
+    ======================================================== -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="contact-g">
+          <!-- Left -->
+          <div>
+            <div class="eyebrow rv">08 / CONTACT</div>
+            <h2 class="sec-title rv d1">READY TO<br>ENTER THE <span class="r">WEB?</span></h2>
+            <p class="sec-desc rv d2">"Have an idea, opportunity, collaboration or challenge? Let's connect."</p>
+            <div class="c-links rv d3">
+              <a class="c-lnk" href="mailto:pranavdhatrak09@gmail.com">
+                <div class="c-ico">✉</div>
+                <div class="c-inf"><small>Email</small><b>pranavdhatrak09@gmail.com</b></div>
+              </a>
+              <a class="c-lnk" href="https://www.linkedin.com/in/pranav-dhatrak-0747b3373" target="_blank" rel="noopener">
+                <div class="c-ico">in</div>
+                <div class="c-inf"><small>LinkedIn</small><b>pranav-dhatrak-0747b3373 ↗</b></div>
+              </a>
+              <a class="c-lnk" href="https://github.com/pranavo1" target="_blank" rel="noopener">
+                <div class="c-ico">⌘</div>
+                <div class="c-inf"><small>GitHub</small><b>github.com/pranavo1 ↗</b></div>
+              </a>
+              <a class="c-lnk" href="https://www.instagram.com/pranav_o1__/" target="_blank" rel="noopener">
+                <div class="c-ico">◎</div>
+                <div class="c-inf"><small>Instagram</small><b>@pranav_o1__ ↗</b></div>
+              </a>
+              <a class="c-lnk" href="https://wa.me/YOUR_NUMBER_WITH_COUNTRY_CODE" target="_blank" rel="noopener">
+                <div class="c-ico">◉</div>
+                <div class="c-inf"><small>WhatsApp</small><b>Chat with Pranav ↗</b></div>
+              </a>
+            </div>
+          </div>
+          <!-- Right: Form -->
+          <div>
+            <div class="eyebrow rv" style="margin-top:4px">SEND A MESSAGE</div>
+            <form class="cf rv d1" id="contactForm" onsubmit="handleForm(event)">
+              <div class="cf-row">
+                <div class="cf-g"><label for="fn">First Name</label><input type="text" id="fn" name="first_name" placeholder="Your first name" required></div>
+                <div class="cf-g"><label for="ln">Last Name</label><input type="text" id="ln" name="last_name" placeholder="Your last name"></div>
+              </div>
+              <div class="cf-g"><label for="fe">Email</label><input type="email" id="fe" name="email" placeholder="your@email.com" required></div>
+              <div class="cf-g"><label for="fs">Subject</label><input type="text" id="fs" name="subject" placeholder="e.g. Internship, collaboration..."></div>
+              <div class="cf-g"><label for="fm">Message</label><textarea id="fm" name="message" placeholder="Tell me about your idea..." required></textarea></div>
+              <button type="submit" class="cf-sub"><span>✉ SEND MESSAGE</span></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         09 FINAL CINEMATIC SECTION
+    ======================================================== -->
+    <section id="final">
+      <div class="final-web-bg" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+          <g stroke="rgba(255,255,255,0.8)" stroke-width="0.7">
+            <line x1="300" y1="300" x2="300" y2="0"/>
+            <line x1="300" y1="300" x2="520" y2="80"/>
+            <line x1="300" y1="300" x2="600" y2="300"/>
+            <line x1="300" y1="300" x2="520" y2="520"/>
+            <line x1="300" y1="300" x2="300" y2="600"/>
+            <line x1="300" y1="300" x2="80" y2="520"/>
+            <line x1="300" y1="300" x2="0" y2="300"/>
+            <line x1="300" y1="300" x2="80" y2="80"/>
+            <line x1="300" y1="300" x2="440" y2="40"/>
+            <line x1="300" y1="300" x2="580" y2="180"/>
+            <line x1="300" y1="300" x2="580" y2="420"/>
+            <line x1="300" y1="300" x2="440" y2="560"/>
+            <line x1="300" y1="300" x2="160" y2="560"/>
+            <line x1="300" y1="300" x2="20" y2="420"/>
+            <line x1="300" y1="300" x2="20" y2="180"/>
+            <line x1="300" y1="300" x2="160" y2="40"/>
+          </g>
+          <g stroke="rgba(255,255,255,0.5)" fill="none" stroke-width="0.6">
+            <circle cx="300" cy="300" r="70"/>
+            <circle cx="300" cy="300" r="130"/>
+            <circle cx="300" cy="300" r="190"/>
+            <circle cx="300" cy="300" r="250"/>
+            <circle cx="300" cy="300" r="300"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wrap" style="position:relative;z-index:1">
+        <div class="final-line rv">"THE WEB IS<br>ONLY THE<br>BEGINNING."</div>
+        <div class="final-name rv d2"><span class="name-white">PRANAV</span> <span class="name-red">DHATRAK</span></div>
+        <div class="final-sub rv d3">CYBERSECURITY &nbsp;·&nbsp; DEVELOPMENT &nbsp;·&nbsp; RESEARCH</div>
+        <div class="final-ctas rv d4">
+          <a href="#contact" class="btn-r"><span class="t">CONNECT WITH ME →</span></a>
+          <a href="mailto:pranavdhatrak09@gmail.com" class="btn-w">EMAIL ME</a>
+        </div>
+        <div class="final-soc rv d5">
+          <a class="soc-b" href="https://www.linkedin.com/in/pranav-dhatrak-0747b3373" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a class="soc-b" href="https://github.com/pranavo1" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a class="soc-b" href="https://www.instagram.com/pranav_o1__/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a class="soc-b" href="mailto:pranavdhatrak09@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="ft">© 2026 <span class="name-white">PRANAV</span> <span class="name-red">DHATRAK</span> &nbsp;·&nbsp; B.Tech CSE — Cybersecurity &nbsp;·&nbsp; Sanjivani University</div>
+  </footer>
+
+  </div> <!-- /portfolio-content-wrap -->
+</div> <!-- /mainPortfolio -->
+
+<script src="script.js"></script>
+</body>
+</html>

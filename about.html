@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Pranav Dhatrak — B.Tech CSE Cybersecurity student, CTF Champion, Researcher.">
+  <title>About — Pranav Dhatrak</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox(); event.stopPropagation();" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="Expanded view">
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="mainNav" role="navigation">
+  <div class="wrap navin">
+    <a class="brand" href="index.html">pranav<span class="brand-text">@portfolio</span><span class="blink" aria-hidden="true"></span></a>
+    <div class="nav-links">
+      <a href="index.html">01 HOME</a>
+      <a class="active" href="about.html">02 ABOUT</a>
+      <a href="experience.html">03 WORK</a>
+      <a href="gallery.html">04 GALLERY</a>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-btn" href="mailto:pranavdhatrak09@gmail.com">HIRE ME</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">01 HOME</a>
+  <a class="active" href="about.html">02 ABOUT</a>
+  <a href="experience.html">03 WORK</a>
+  <a href="gallery.html">04 GALLERY</a>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="eyebrow fade-up">Profile / Education / Achievements</div>
+      <h1 class="fade-up fade-up-delay-1">About <span class="name-white">Pranav</span> <span class="name-red">Dhatrak</span></h1>
+      <p class="fade-up fade-up-delay-2">
+        I'm <span class="name-white" style="font-weight:600">Pranav</span> <span class="name-red" style="font-weight:600">Dhatrak</span>, a B.Tech Computer Science Engineering student specializing in Cybersecurity at Sanjivani University. I enjoy security challenges, building software, exploring research and taking active roles in technology communities.
+      </p>
+      <div class="stat-grid fade-up fade-up-delay-3" style="margin-top:36px;">
+        <div class="stat-card">
+          <b>Winner</b>
+          <span>Operation Cyberstrike</span>
+        </div>
+        <div class="stat-card">
+          <b>Winner</b>
+          <span>Zero Day 2026</span>
+        </div>
+        <div class="stat-card">
+          <b>Finalist</b>
+          <span>Satathon</span>
+        </div>
+        <div class="stat-card">
+          <b>President</b>
+          <span>Art &amp; Craft Club</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / PROFILE -->
+    <section class="section">
+      <div class="section-head fade-up">
+        <div>
+          <div class="section-label">01 / PROFILE</div>
+          <h2 class="section-title">Who I am.</h2>
+        </div>
+        <p class="section-desc">A passionate cybersecurity student who turns curiosity into capability through competitions, research and hands-on building.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card fade-up fade-up-delay-1">
+          <span class="card-icon">🎓</span>
+          <h3>Education</h3>
+          <p><strong style="color:var(--text)">B.Tech — Computer Science Engineering</strong><br>
+          Specialization: Cybersecurity<br>
+          Sanjivani University</p>
+          <div class="tag-row">
+            <span class="tag">Computer Science</span>
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">B.Tech</span>
+          </div>
+        </div>
+        <div class="card fade-up fade-up-delay-2">
+          <span class="card-icon">🎯</span>
+          <h3>What I Focus On</h3>
+          <p>Cybersecurity, CTF problem solving, full-stack development, research, hackathons, technical communities and practical technology projects that make a real impact.</p>
+          <div class="tag-row">
+            <span class="tag">Security</span>
+            <span class="tag">Development</span>
+            <span class="tag">Research</span>
+            <span class="tag">Innovation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / ACHIEVEMENTS -->
+    <section class="section">
+      <div class="section-head fade-up">
+        <div>
+          <div class="section-label">02 / ACHIEVEMENTS</div>
+          <h2 class="section-title">Milestones.</h2>
+        </div>
+        <p class="section-desc">Key achievements across competitive cybersecurity, research, and community leadership.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="achievement-card fade-up fade-up-delay-1">
+          <div class="achievement-badge">🏆 WINNER</div>
+          <h3>Operation Cyberstrike</h3>
+          <p>Winner in Operation Cyberstrike, a cybersecurity competition conducted by CareerTiQ in collaboration with Sanjivani University. Demonstrated hands-on security skills under competitive conditions.</p>
+        </div>
+        <div class="achievement-card fade-up fade-up-delay-2">
+          <div class="achievement-badge">⚔️ WINNER</div>
+          <h3>Zero Day 2026</h3>
+          <p>1st Place Winner in Zero Day 2026, a 24-Hour Hackathon held at Sanjivani University. Successfully built and presented high-impact technical solutions in a continuous 24-hour rapid development sprint.</p>
+        </div>
+        <div class="achievement-card fade-up fade-up-delay-3">
+          <div class="achievement-badge orange">🚀 FINALIST</div>
+          <h3>Satathon</h3>
+          <p>Finalist at Satathon, demonstrating problem-solving ability, technical acumen, and teamwork in a competitive hackathon-style format.</p>
+        </div>
+        <div class="achievement-card fade-up fade-up-delay-4">
+          <div class="achievement-badge violet">🎨 LEADERSHIP</div>
+          <h3>Art &amp; Craft Club President</h3>
+          <p>Elected President of the Art &amp; Craft Club at Sanjivani University. Organized events, led members and balanced technical studies with creative leadership responsibilities.</p>
+        </div>
+        <div class="achievement-card fade-up fade-up-delay-1">
+          <div class="achievement-badge green">🛡️ COMPETITIVE</div>
+          <h3>TryHackMe Winner</h3>
+          <p>Achieved winner status in a TryHackMe cybersecurity competition/event, showcasing practical offensive and defensive security skills on the globally recognized platform.</p>
+        </div>
+        <div class="achievement-card fade-up fade-up-delay-2">
+          <div class="achievement-badge">📚 LEARNING</div>
+          <h3>LinkedIn Learning Certificate</h3>
+          <p>Completed professional development coursework on personal branding through LinkedIn Learning, enhancing professional presence and career readiness skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / CERTIFICATES -->
+    <section class="section">
+      <div class="section-head fade-up">
+        <div>
+          <div class="section-label">03 / CERTIFICATES</div>
+          <h2 class="section-title">Proof of work.</h2>
+        </div>
+        <p class="section-desc">Certificates and visual proof from competitions and learning programs. Click any to view full size.</p>
+      </div>
+
+      <div class="certs-grid">
+        <div class="cert-card fade-up fade-up-delay-1" onclick="openLightbox('assets/operation-cyberstrike-certificate.jpg', 'Operation Cyberstrike Winner Certificate')">
+          <div class="cert-img-wrap">
+            <img src="assets/operation-cyberstrike-certificate.jpg" alt="Operation Cyberstrike winner certificate" loading="lazy">
+            <div class="cert-overlay"><span>VIEW FULL</span></div>
+          </div>
+          <div class="cert-body">
+            <small>WINNER · 2026</small>
+            <h3>Operation Cyberstrike — CareerTiQ × Sanjivani University</h3>
+          </div>
+        </div>
+        <div class="cert-card fade-up fade-up-delay-2" onclick="openLightbox('assets/zeroday-certificate.jpg', 'Zero Day 2026 — 24-Hour Hackathon at Sanjivani University')">
+          <div class="cert-img-wrap">
+            <img src="assets/zeroday-certificate.jpg" alt="Zero Day 2026 24-hour hackathon certificate" loading="lazy">
+            <div class="cert-overlay"><span>VIEW FULL</span></div>
+          </div>
+          <div class="cert-body">
+            <small>SANJIVANI UNIVERSITY · 2026</small>
+            <h3>Zero Day 2026 — 24-Hour Hackathon Certificate</h3>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span class="footer-brand">pranav@portfolio</span>
+      <span class="footer-copy">© 2026 <span class="name-white">Pranav</span> <span class="name-red">Dhatrak</span> · B.Tech CSE — Cybersecurity · Sanjivani University</span>
+      <div class="footer-links">
+        <a href="https://github.com/pranavo1" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/pranav-dhatrak-0747b3373" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:pranavdhatrak09@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  const progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    progress.style.width = pct + '%';
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+
+  function openLightbox(src, alt) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightboxImg').alt = alt || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  const glow = document.getElementById('cursorGlow');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    }, { passive: true });
+  } else { glow.style.display = 'none'; }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

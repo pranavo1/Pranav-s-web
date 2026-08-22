@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pranav Dhatrak — Work experience, skills, internships and programs.">
+  <title>Work & Experience — Pranav Dhatrak</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <style>
+    /* Extra styles specific to experience page */
+    .skill-section { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .skill-grid-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag-lg {
+      font: 600 11px var(--mono);
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+    .skill-tag-lg:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(56,217,245,0.06); }
+    .skill-tag-lg.sec { border-color: rgba(78,240,160,0.2); color: var(--green); background: rgba(78,240,160,0.05); }
+    .skill-tag-lg.dev { border-color: rgba(167,139,250,0.2); color: var(--violet); background: rgba(167,139,250,0.05); }
+    .skill-tag-lg.pro { border-color: rgba(255,140,66,0.2); color: var(--orange); background: rgba(255,140,66,0.05); }
+    @media (max-width: 700px) { .skill-section { grid-template-columns: 1fr; gap: 32px; } }
+  </style>
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="mainNav" role="navigation">
+  <div class="wrap navin">
+    <a class="brand" href="index.html">pranav<span class="brand-text">@portfolio</span><span class="blink" aria-hidden="true"></span></a>
+    <div class="nav-links">
+      <a href="index.html">01 HOME</a>
+      <a href="about.html">02 ABOUT</a>
+      <a class="active" href="experience.html">03 WORK</a>
+      <a href="gallery.html">04 GALLERY</a>
+    </div>
+    <div class="nav-cta">
+      <a class="nav-btn" href="mailto:pranavdhatrak09@gmail.com">HIRE ME</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">01 HOME</a>
+  <a href="about.html">02 ABOUT</a>
+  <a class="active" href="experience.html">03 WORK</a>
+  <a href="gallery.html">04 GALLERY</a>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="eyebrow fade-up">Experience / Internships / Programs</div>
+      <h1 class="fade-up fade-up-delay-1">Work &amp; Journey</h1>
+      <p class="fade-up fade-up-delay-2">Selected experiences across research, software development, technology communities and ambassador programs.</p>
+    </section>
+
+    <!-- 01 / EXPERIENCE -->
+    <section class="section">
+      <div class="section-head fade-up">
+        <div>
+          <div class="section-label">01 / EXPERIENCE</div>
+          <h2 class="section-title">Where I've worked<br>&amp; contributed.</h2>
+        </div>
+        <p class="section-desc">A timeline of my roles across research institutions, development programs and technology communities.</p>
+      </div>
+
+      <div class="timeline fade-up fade-up-delay-1">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">RESEARCH INTERNSHIP · RV UNIVERSITY · BENGALURU</div>
+          <h3>Research Intern</h3>
+          <p>Research internship experience at RV University, Bengaluru. Developed practical research exposure, technical problem-solving skills, and gained insights into academic research methodologies in the domain of computer science and technology.</p>
+          <div class="tag-row" style="margin-top:12px;">
+            <span class="tag">Research</span>
+            <span class="tag">Bengaluru</span>
+            <span class="tag">Academia</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">SPARK INNOVATE · FULL-STACK DEVELOPMENT</div>
+          <h3>Full-Stack Developer</h3>
+          <p>Full-stack development experience through Spark Innovate, focused on building and understanding end-to-end software applications. Worked across front-end and back-end technologies, gaining practical product development skills.</p>
+          <div class="tag-row" style="margin-top:12px;">
+            <span class="tag">Full-Stack</span>
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">Python</span>
+            <span class="tag">Web Dev</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">IIT BOMBAY TECHFEST · AMBASSADOR PROGRAM</div>
+          <h3>Ambassador / Intern</h3>
+          <p>Technology community exposure through IIT Bombay Techfest as an ambassador and internship participant. Engaged with one of India's largest technical festivals, expanding professional network and technology community awareness.</p>
+          <div class="tag-row" style="margin-top:12px;">
+            <span class="tag">Ambassador</span>
+            <span class="tag">IIT Bombay</span>
+            <span class="tag">TechFest</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">GOOGLE · AMBASSADOR PROGRAM</div>
+          <h3>Google Ambassador</h3>
+          <p>Ambassador experience involving technology community participation, outreach, and learning through Google's ambassador program. Represented Google initiatives and engaged with developer and technology communities.</p>
+          <div class="tag-row" style="margin-top:12px;">
+            <span class="tag">Google</span>
+            <span class="tag">Ambassador</span>
+            <span class="tag">Community</span>
+            <span class="tag">Technology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / SKILLS -->
+    <section class="section">
+      <div class="section-head fade-up">
+        <div>
+          <div class="section-label">02 / SKILLS</div>
+          <h2 class="section-title">Technical toolkit.</h2>
+        </div>
+        <p class="section-desc">A growing set of skills across cybersecurity, software development and professional competencies.</p>
+      </div>
+
+      <div class="skill-section fade-up fade-up-delay-1">
+        <div>
+          <div style="margin-bottom:24px;">
+            <h3 style="font-size:16px; margin-bottom:14px; color:var(--green); font-family:var(--mono); font-size:11px; letter-spacing:2px; text-transform:uppercase;">Cybersecurity</h3>
+            <div class="skill-bar-group">
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">CTF & Capture The Flag</span><span class="skill-pct">80%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">TryHackMe / Security Labs</span><span class="skill-pct">75%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-pct="75"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Security Fundamentals</span><span class="skill-pct">78%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-pct="78"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Network Security</span><span class="skill-pct">65%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-pct="65"></div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--violet); font-family:var(--mono); margin-bottom:14px;">Development</h3>
+            <div class="skill-bar-group">
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">HTML / CSS</span><span class="skill-pct">85%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-pct="85"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-pct">70%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-pct="70"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">72%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-pct="72"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div>
+            <h3 style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--cyan); font-family:var(--mono); margin-bottom:14px;">Cybersecurity Tools</h3>
+            <div class="skill-grid-tags" style="margin-bottom:28px;">
+              <span class="skill-tag-lg sec">TryHackMe</span>
+              <span class="skill-tag-lg sec">CTF Platforms</span>
+              <span class="skill-tag-lg sec">Kali Linux</span>
+              <span class="skill-tag-lg sec">Ethical Hacking</span>
+              <span class="skill-tag-lg sec">OSINT</span>
+              <span class="skill-tag-lg sec">Wireshark</span>
+            </div>
+            <h3 style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--violet); font-family:var(--mono); margin-bottom:14px;">Development Stack</h3>
+            <div class="skill-grid-tags" style="margin-bottom:28px;">
+              <span class="skill-tag-lg dev">HTML5</span>
+              <span class="skill-tag-lg dev">CSS3</span>
+              <span class="skill-tag-lg dev">JavaScript</span>
+              <span class="skill-tag-lg dev">Python</span>
+              <span class="skill-tag-lg dev">Git</span>
+              <span class="skill-tag-lg dev">GitHub</span>
+            </div>
+            <h3 style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--orange); font-family:var(--mono); margin-bottom:14px;">Professional Skills</h3>
+            <div class="skill-grid-tags">
+              <span class="skill-tag-lg pro">Research</span>
+              <span class="skill-tag-lg pro">Leadership</span>
+              <span class="skill-tag-lg pro">Teamwork</span>
+              <span class="skill-tag-lg pro">Communication</span>
+              <span class="skill-tag-lg pro">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / SOCIAL -->
+    <section class="section">
+      <div class="section-head fade-up">
+        <div>
+          <div class="section-label">03 / SOCIAL</div>
+          <h2 class="section-title">Find me online.</h2>
+        </div>
+        <p class="section-desc">Connect with me across professional platforms for opportunities and collaboration.</p>
+      </div>
+
+      <div class="contact-grid fade-up fade-up-delay-1">
+        <a class="contact-card" href="https://www.linkedin.com/in/pranav-dhatrak-0747b3373" target="_blank" rel="noopener">
+          <div class="contact-icon">in</div>
+          <div class="contact-info">
+            <small>LinkedIn</small>
+            <b>pranav-dhatrak-0747b3373 ↗</b>
+          </div>
+        </a>
+        <a class="contact-card" href="https://github.com/pranavo1" target="_blank" rel="noopener">
+          <div class="contact-icon">⌘</div>
+          <div class="contact-info">
+            <small>GitHub</small>
+            <b>github.com/pranavo1 ↗</b>
+          </div>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/pranav_o1__/" target="_blank" rel="noopener">
+          <div class="contact-icon">◎</div>
+          <div class="contact-info">
+            <small>Instagram</small>
+            <b>@pranav_o1__ ↗</b>
+          </div>
+        </a>
+        <a class="contact-card" href="mailto:pranavdhatrak09@gmail.com">
+          <div class="contact-icon">✉</div>
+          <div class="contact-info">
+            <small>Email</small>
+            <b>pranavdhatrak09@gmail.com</b>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span class="footer-brand">pranav@portfolio</span>
+      <span class="footer-copy">© 2026 <span class="name-white">Pranav</span> <span class="name-red">Dhatrak</span> · B.Tech CSE — Cybersecurity · Sanjivani University</span>
+      <div class="footer-links">
+        <a href="https://github.com/pranavo1" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/pranav-dhatrak-0747b3373" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:pranavdhatrak09@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  const progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    progress.style.width = pct + '%';
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+
+  const glow = document.getElementById('cursorGlow');
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    }, { passive: true });
+  } else { glow.style.display = 'none'; }
+
+  // Animate skill bars on scroll
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.skill-section').forEach(el => skillObserver.observe(el));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
